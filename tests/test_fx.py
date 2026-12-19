@@ -1,4 +1,5 @@
 import pytest
+
 from quant_platform.pricing.fx import forward_rate
 
 

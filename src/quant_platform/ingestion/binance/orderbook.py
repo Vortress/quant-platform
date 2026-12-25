@@ -77,7 +77,7 @@ class SyncManager:
 
     async def resync(self, event):
         is_valid = False
-        while is_valid == False:
+        while not is_valid:
             apicall = RestApiCall(URL_API, PARAMS)
             self.snapshot_data = await apicall.getSnapshot()
             self.lastUpdateId = apicall.lastUpdateId
@@ -100,7 +100,7 @@ class SyncManager:
 
 async def main():
     websocket = WebsocketTreatment(URL_WSS)
-    ws_connection = asyncio.create_task(websocket.connect())
+    asyncio.create_task(websocket.connect())
     await websocket.first_event_is_received.wait()
     apicall = RestApiCall(URL_API, PARAMS)
     initial_snapshot = await apicall.getSnapshot()
